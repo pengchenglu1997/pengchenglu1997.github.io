@@ -4,377 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pengcheng Lu</title>
-<meta name="description" content="Pengcheng Lu studies how AI systems judge cultural works, starting with books.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='7' height='22' rx='1' fill='%232c4777'/%3E%3Crect x='13' y='3' width='6' height='25' rx='1' fill='%2336614f'/%3E%3Crect x='21' y='9' width='7' height='19' rx='1' fill='%23b08427'/%3E%3C/svg%3E">
+<meta name="description" content="Pengcheng Lu studies when tests of AI answers can be trusted, and how people take up those answers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='14' fill='%23fff' text-anchor='middle'%3EPL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,650;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f4f5f7;
-    --surface: #ffffff;
-    --ink: #1b2230;
-    --ink-soft: #535b6b;
-    --rule: #dde1e7;
-    --accent: #2c4777;
-    --spine-1: #2c4777;
-    --spine-2: #36614f;
-    --spine-3: #74303b;
-    --spine-4: #b08427;
-    --spine-faded: #d7dbe1;
-    --board: #8c7b66;
-    --board-edge: #6f604e;
+    --bg: #fbfbfa;
+    --ink: #17202c;
+    --ink-soft: #586273;
+    --rule: #e3e6ea;
+    --accent: #1f3a5f;
+    --accent-soft: #e8eef6;
     --serif: "Literata", Georgia, serif;
     --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #13171e;
-      --surface: #1b2029;
-      --ink: #e7e9ee;
-      --ink-soft: #a3aab8;
-      --rule: #2c3340;
-      --accent: #9db4e0;
-      --spine-1: #4d6ba3;
-      --spine-2: #4f8a71;
-      --spine-3: #a34a58;
-      --spine-4: #c99b3c;
-      --spine-faded: #2e3541;
-      --board: #6e604f;
-      --board-edge: #54493c;
-    }
+    :root { --bg: #12161c; --ink: #e6e9ee; --ink-soft: #a0a8b6; --rule: #2b3340; --accent: #9fb9e3; --accent-soft: #1f2a3a; }
   }
-
   * { box-sizing: border-box; }
   html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-optical-sizing: auto;
-    line-height: 1.62;
-  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); line-height: 1.62; }
   a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 
-  /* Layout: identity column on the left, work on the right */
-  .layout {
-    max-width: 68rem;
-    margin: 0 auto;
-    padding: 4rem 1.5rem 5rem;
-    display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
-    gap: 4.5rem;
-  }
-  .identity { position: sticky; top: 4rem; align-self: start; }
-  .identity h1 {
-    font-size: 2.35rem;
-    line-height: 1.08;
-    font-weight: 650;
-    letter-spacing: -0.015em;
-    margin: 0 0 1rem;
-  }
-  .identity .role {
-    font-family: var(--sans);
-    font-size: 0.86rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-    margin: 0 0 1.25rem;
-  }
-  .identity .focus { font-size: 1.05rem; line-height: 1.5; margin: 0 0 1.75rem; }
-  .links { list-style: none; margin: 0 0 1.75rem; padding: 0; font-family: var(--sans); font-size: 0.92rem; }
-  .links li { padding: 0.45rem 0; border-top: 1px solid var(--rule); }
-  .links li:last-child { border-bottom: 1px solid var(--rule); }
-  .links a { text-decoration: none; display: flex; justify-content: space-between; }
-  .links a span { color: var(--ink-soft); font-size: 0.82rem; }
-  .links a:hover span { color: var(--accent); }
-  .status-note { font-family: var(--sans); font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
+  .layout { max-width: 64rem; margin: 0 auto; padding: 4rem 1.5rem 4rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 4rem; }
 
-  .work { max-width: 40rem; }
+  /* Sidebar */
+  .side { position: sticky; top: 3rem; align-self: start; }
+  .photo { width: 11rem; height: 11rem; border-radius: 50%; overflow: hidden; background: var(--accent-soft); margin: 0 0 1.4rem; display: flex; align-items: center; justify-content: center; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .initials { font-size: 3rem; font-weight: 650; color: var(--accent); }
+  .side h1 { font-size: 1.9rem; line-height: 1.1; font-weight: 650; margin: 0 0 0.5rem; }
+  .side .role { font-family: var(--sans); font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 1.3rem; }
+  .links { list-style: none; padding: 0; margin: 0 0 1.3rem; font-family: var(--sans); font-size: 0.9rem; }
+  .links li { padding: 0.3rem 0; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .links .label { display: inline-block; width: 4.6rem; color: var(--ink-soft); }
+  .status { display: inline-block; font-family: var(--sans); font-size: 0.8rem; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 0.3rem 0.7rem; margin: 0; }
 
-  /* The shelf comparison: a figure that illustrates the About text */
-  .shelf-figure {
-    margin: 0 0 3.75rem;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 1.25rem 1.5rem 1.1rem;
-  }
-  .shelf-row + .shelf-row { margin-top: 1.1rem; }
-  .shelf-label {
-    display: block;
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--ink-soft);
-    margin-bottom: 0.45rem;
-  }
-  .shelf {
-    display: flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 4.75rem;
-    padding: 0 0.25rem;
-  }
-  .spine { position: relative; min-width: 0; border-radius: 2px 2px 0 0; }
-  /* binding bands near the top and bottom of each spine */
-  .spine::before, .spine::after {
-    content: "";
-    position: absolute;
-    left: 18%; right: 18%;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.35);
-  }
-  .spine::before { top: 12%; }
-  .spine::after { bottom: 10%; }
-  .spine.c1 { background: var(--spine-1); }
-  .spine.c2 { background: var(--spine-2); }
-  .spine.c3 { background: var(--spine-3); }
-  .spine.c4 { background: var(--spine-4); }
-  .shelf.model .spine:not(.kept) { background: var(--spine-faded); }
-  .shelf.model .spine:not(.kept)::before,
-  .shelf.model .spine:not(.kept)::after { display: none; }
-  .board {
-    height: 8px;
-    background: var(--board);
-    border-bottom: 3px solid var(--board-edge);
-    border-radius: 0 0 2px 2px;
-  }
-  .shelf-figure figcaption {
-    margin-top: 1rem;
-    font-size: 0.93rem;
-    line-height: 1.55;
-  }
-  .shelf-figure .fine { display: block; font-family: var(--sans); font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.35rem; }
-
-  section { margin-bottom: 3.75rem; }
-  #about { margin-bottom: 1.75rem; }
-  h2 { font-size: 1.4rem; line-height: 1.25; font-weight: 650; margin: 0 0 1.1rem; }
+  /* Main */
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.35rem; font-weight: 650; margin: 0 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
   p { margin: 0 0 1rem; }
-
-  /* Research list: status column + entry */
   .entries { list-style: none; margin: 0; padding: 0; }
-  .entries li {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .entries li:last-child { border-bottom: 1px solid var(--rule); }
-  .entries .when { font-family: var(--sans); font-size: 0.82rem; color: var(--ink-soft); padding-top: 0.2rem; }
+  .entries li { padding: 0 0 1.05rem; }
   .entries .title { font-weight: 500; display: block; }
-  .entries .meta { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.25rem; }
-  .fine-print { font-family: var(--sans); font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.9rem; }
-
-  /* Project */
-  .project {
-    display: grid;
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
-    text-decoration: none;
-    color: inherit;
-  }
-  .project img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: #fff;
-    display: block;
-  }
-  .project .title { font-weight: 650; font-size: 1.1rem; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  .project:hover .title { text-decoration-thickness: 2px; }
-  .project .title.project-plain { color: var(--ink); text-decoration: none; }
-  .project .meta { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.4rem; }
-  .project p { margin: 0.6rem 0 0; font-size: 0.97rem; }
-
-  .project + .project { margin-top: 1.75rem; }
-  .tile {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 6px;
-    border: 1px solid var(--rule);
-    background: var(--spine-2);
-    color: #fff;
-    display: flex;
-    align-items: flex-end;
-    padding: 0.9rem 1rem;
-    font-family: var(--serif);
-    font-weight: 650;
-    font-size: 1.35rem;
-    line-height: 1.1;
-  }
+  .entries .meta { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.15rem; }
+  .entries .meta a { font-family: var(--sans); font-size: 0.85rem; }
+  .tag { display: inline-block; font-family: var(--sans); font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 0.05rem 0.45rem; margin-right: 0.4rem; vertical-align: 0.1em; }
+  .fine-print { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); margin: 0.2rem 0 0; }
+  .dated li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-bottom: 0.7rem; }
+  .dated .when { font-family: var(--sans); font-size: 0.82rem; color: var(--ink-soft); padding-top: 0.15rem; }
   footer { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); }
 
-  @media (max-width: 60rem) {
-    .layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: 2.5rem; }
-    .identity { position: static; }
-    .work { max-width: none; }
+  @media (max-width: 52rem) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2.5rem; }
+    .side { position: static; display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+    .photo { width: 7rem; height: 7rem; grid-row: span 4; }
+    .photo .initials { font-size: 2rem; }
+    .side h1 { font-size: 1.6rem; }
   }
-  @media (max-width: 34rem) {
-    .layout { padding-left: 1rem; padding-right: 1rem; }
-    .identity h1 { font-size: 2rem; }
-    .shelf { height: 6.5rem; }
-    .shelf-figure { padding: 1.1rem 1rem 1rem; }
-    .entries li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-    .project { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 30rem) {
+    .layout { padding-left: 1.1rem; padding-right: 1.1rem; }
+    .side { grid-template-columns: 1fr; }
+    .photo { grid-row: auto; }
+    .dated li { grid-template-columns: 1fr; gap: 0; }
   }
 </style>
 </head>
 <body>
 <div class="layout">
-  <header class="identity">
+
+  <aside class="side">
+    <div class="photo">
+      <img src="photo.jpg" alt="Photo of Pengcheng Lu" onerror="this.parentNode.innerHTML='&lt;span class=&quot;initials&quot; aria-hidden=&quot;true&quot;&gt;PL&lt;/span&gt;'">
+    </div>
     <h1>Pengcheng Lu</h1>
-    <p class="role">M.S. in Information Management<br>Information School, University of Washington</p>
-    <p class="focus">I study how AI systems judge cultural works, starting with books.</p>
+    <p class="role">M.S. in Information Management<br>Information School<br>University of Washington</p>
     <ul class="links">
-      <li><a href="mailto:lu1997@uw.edu">Email <span>lu1997@uw.edu</span></a></li>
-      <li><a href="Pengcheng-Lu-CV.pdf">CV <span>PDF</span></a></li>
-      <li><a href="https://github.com/pengchenglu1997">GitHub <span>pengchenglu1997</span></a></li>
-      <li><a href="https://www.linkedin.com/in/pengchenglu">LinkedIn <span>pengchenglu</span></a></li>
+      <li><span class="label">Email</span><a href="mailto:lu1997@uw.edu">lu1997@uw.edu</a></li>
+      <li><span class="label">CV</span><a href="Pengcheng-Lu-CV.pdf">PDF</a></li>
+      <li><span class="label">GitHub</span><a href="https://github.com/pengchenglu1997">pengchenglu1997</a></li>
+      <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/pengchenglu">pengchenglu</a></li>
     </ul>
-    <p class="status-note">Applying to PhD programs for Fall 2027.</p>
-  </header>
+    <p class="status">Applying to PhD programs for Fall 2027</p>
+  </aside>
 
-  <main class="work">
-
+  <main>
     <section id="about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
-      <p>Best-seller lists, library records and reading communities like BookTok all record what readers pay attention to. Language models learn from these records, and they now judge books whenever someone asks what to read next. My research measures which of these signals a model can read and carry, and which are lost.</p>
+      <p>Language models now answer questions that people used to take to review sites and critics: what to read, watch or buy. My research asks when the tests used to check these answers can be trusted, and how people take up what the answers say. So far I have studied these questions with books, where best-seller lists, library records and reading communities like BookTok each record what readers value.</p>
       <p>I treat measurement as the hard part. I run equivalence tests before calling a result null, and I check how a record was built before I trust it.</p>
     </section>
-
-    <figure class="shelf-figure" aria-labelledby="shelf-cap">
-      <div class="shelf-row">
-        <span class="shelf-label">What readers shelved</span>
-        <div class="shelf" data-view="readers" aria-hidden="true"></div>
-        <div class="board" aria-hidden="true"></div>
-      </div>
-      <div class="shelf-row">
-        <span class="shelf-label">What a language model returns</span>
-        <div class="shelf model" data-view="model" aria-hidden="true"></div>
-        <div class="board" aria-hidden="true"></div>
-      </div>
-      <figcaption id="shelf-cap">Asked which books are popular on BookTok, models return a small, repeated set from the top of the shelf. Most of what readers paid attention to does not come back.
-        <span class="fine">Illustration of a finding, not a plot of the data.</span>
-      </figcaption>
-    </figure>
-
 
     <section id="research" aria-labelledby="research-h">
       <h2 id="research-h">Research</h2>
       <ul class="entries">
         <li>
-          <span class="when">Under review</span>
-          <div>
-            <span class="title">Which wording of a popularity record moves a model's judgment of a book</span>
-            <span class="meta">Controlled experiments on nine language models.</span>
-          </div>
+          <span class="title"><span class="tag">Under review</span>Which wording of a popularity record moves a model's judgment of a book</span>
+          <span class="meta">Controlled experiments on nine language models. Sole author.</span>
         </li>
         <li>
-          <span class="when">Under review</span>
-          <div>
-            <span class="title">Whether stating a taste moves model recommendations away from widely read books</span>
-            <span class="meta">An audit of six language models with 199 synthetic readers.</span>
-          </div>
+          <span class="title"><span class="tag">Under review</span>Whether stating a taste moves model recommendations away from widely read books</span>
+          <span class="meta">An audit of six language models with 199 synthetic readers. Sole author.</span>
         </li>
         <li>
-          <span class="when">Working paper</span>
-          <div>
-            <span class="title">How language models reorder the record of a platform reading culture</span>
-            <span class="meta">An audit of BookTok across four model families.</span>
-          </div>
+          <span class="title"><span class="tag">Working paper</span>How language models reorder the record of a platform reading culture</span>
+          <span class="meta">An audit of BookTok across four model families.</span>
         </li>
         <li>
-          <span class="when">Working paper</span>
-          <div>
-            <span class="title">Whether models' claims about contemporary fiction can be verified against public text</span>
-            <span class="meta">With Taixin Zhang.</span>
-          </div>
+          <span class="title"><span class="tag">Working paper</span>Whether models' claims about contemporary fiction can be verified against public text</span>
+          <span class="meta">With Taixin Zhang.</span>
+        </li>
+        <li>
+          <span class="title"><span class="tag">In progress</span>A planted-defect benchmark for AI review of AI work</span>
+          <span class="meta">Feasibility pilot with reviewers from three model families.</span>
+        </li>
+        <li>
+          <span class="title"><span class="tag">In progress</span>A pre-deployment audit tool for AI agents</span>
+          <span class="meta">MSIM capstone team project, sponsored by Amazon.</span>
         </li>
       </ul>
       <p class="fine-print">Full titles and preprints will be posted after review.</p>
     </section>
 
-    <section id="project" aria-labelledby="project-h">
-      <h2 id="project-h">Projects</h2>
-      <a class="project" href="https://pengchenglu1997.github.io/interactive-narrative/">
-        <img src="ikea-thumb.jpg" alt="Title screen of the interactive article One IKEA Model, Two Regional Playbooks" width="628" height="470" loading="lazy">
-        <div>
-          <span class="title">One IKEA Model, Two Regional Playbooks</span>
-          <span class="meta">Interactive article with Samantha Wang, 2026</span>
-          <p>How IKEA adapted to housing affordability pressure in Western and East Asian markets, told through a store map, a timeline and a playbook chart built from six sourced datasets.</p>
-        </div>
-      </a>
-      <div class="project">
-        <div class="tile" aria-hidden="true">MindBridge</div>
-        <div>
-          <span class="title project-plain">MindBridge</span>
-          <span class="meta">One of two alternate teams among 67 in the UW Hollomon Health Innovation Challenge, 2026 (<a href="https://uwbuerkcenter.medium.com/2026-hollomon-health-innovation-challenge-finalists-af93c6e1f472">announcement</a>)</span>
-          <p>An early-warning system that helps school nurses and counselors notice students who may need mental-health support. Phone sensing flags sharp changes in sleep and activity; students choose what to share through a consent step that also requires a parent; and crisis cases go straight to a clinician under a fixed protocol, with no language model making the decision. I led a five-person team, built the design on feedback from a school nurse, and reviewed it against FERPA and HIPAA.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="teaching" aria-labelledby="teaching-h">
-      <h2 id="teaching-h">Honors, teaching and service</h2>
+    <section id="software" aria-labelledby="software-h">
+      <h2 id="software-h">Open-source software</h2>
       <ul class="entries">
         <li>
-          <span class="when">2026–2027</span>
-          <div>
-            <span class="title">Larsen Endowed Fellowship</span>
-            <span class="meta">Information School, University of Washington</span>
-          </div>
+          <span class="title">research-sop</span>
+          <span class="meta">A Claude Code plugin for auditable AI-assisted research: research skills, a written rule set they all obey, and scripts that check quotes against their source text and every number in a draft against the results file. Evaluated in three rounds with planted defects; none favoured the plugin, and the results are in the repository. <a href="https://github.com/pengchenglu1997/research-sop">GitHub</a></span>
         </li>
         <li>
-          <span class="when">2026</span>
-          <div><span class="title">Reviewer, ICWSM 2027</span></div>
-        </li>
-        <li>
-          <span class="when">Summer 2026</span>
-          <div>
-            <span class="title">Reader, IMT 550: Policy and Ethics in Information Management</span>
-            <span class="meta">University of Washington Information School</span>
-          </div>
-        </li>
-        <li>
-          <span class="when">2025</span>
-          <div>
-            <span class="title">2nd place, Fintech track, HuskyHack</span>
-            <span class="meta">University of Washington</span>
-          </div>
+          <span class="title">RL post-training on AWS Trainium2</span>
+          <span class="meta">A GRPO-style LoRA training loop on GSM8K with SGLang-Neuron (Qwen3-0.6B accuracy from 0.57 to 0.70–0.75 across four seeds), and a patch that reloads weights in place in 0.34–0.41 seconds, against 455–460 seconds by restart. <a href="https://github.com/pengchenglu1997/trainium-sglang-rl">GitHub</a></span>
         </li>
       </ul>
     </section>
 
-    <footer>Updated October 2026</footer>
+    <section id="service" aria-labelledby="service-h">
+      <h2 id="service-h">Honors, teaching and service</h2>
+      <ul class="entries dated">
+        <li><span class="when">2026–2027</span><span>Larsen Endowed Fellowship, Information School, University of Washington</span></li>
+        <li><span class="when">2026</span><span>Reviewer, ACM FAccT 2027; ICWSM 2027</span></li>
+        <li><span class="when">Summer 2026</span><span>Reader, IMT 550: Policy and Ethics in Information Management, UW Information School</span></li>
+        <li><span class="when">2025</span><span>2nd place, Fintech track, HuskyHack, University of Washington</span></li>
+      </ul>
+    </section>
+
+    <footer>Updated December 2026</footer>
   </main>
 </div>
-
-<script>
-  (function () {
-    // Fixed proportions so both shelves hold the same books on every visit.
-    var widths  = [18,14,22,16,12,20,15,24,13,17,19,11,21,16,14,23,12,18,15,20,13,17,22,14,16,12,19,21,15,13,18,24,14,16,20,12,17,15,22,13,19,16,14,21,12,18,15,17,20,13,16,22];
-    var heights = [92,80,98,86,74,95,83,100,70,88,90,66,96,78,84,99,72,87,81,93,69,85,97,76,89,64,91,94,79,71,86,98,75,82,92,68,88,80,95,73,90,77,83,96,65,87,79,84,91,74,86,97];
-    var kept = 6;
-    var narrow = window.matchMedia('(max-width: 34rem)').matches;
-    var count = narrow ? 30 : widths.length;
-    document.querySelectorAll('.shelf').forEach(function (shelf) {
-      for (var i = 0; i < count; i++) {
-        var s = document.createElement('div');
-        s.className = 'spine c' + (((i * 7 + 3) % 4) + 1) + (i < kept ? ' kept' : '');
-        s.style.flex = widths[i] + ' 1 0px';
-        s.style.height = heights[i] + '%';
-        shelf.appendChild(s);
-      }
-    });
-  })();
-</script>
 </body>
 </html>
